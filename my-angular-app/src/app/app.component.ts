@@ -86,7 +86,7 @@ export class AppComponent implements OnInit, OnDestroy {
     const accountId = '66f5b8abfb32e528cb811ce5';
     const body = faulty
       ? { accountId, count: 100, intervalMs: 5, duplicates: 10, outOfOrder: true, dropCount: 3 }
-      : { accountId, count: 1000, intervalMs: 0, duplicates: 0, outOfOrder: false, dropCount: 0 };
+      : { accountId, count: 3000, intervalMs: 0, duplicates: 0, outOfOrder: false, dropCount: 0 };
 
     this.http
       .post<{ expectedBalance: number; lastSeq: number }>(
