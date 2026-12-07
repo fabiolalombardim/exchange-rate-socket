@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
-    "start:all": "concurrently \"nx serve my-angular-app\" \"nx serve my-nest-app\""
+    "start:all": "nx run-many -t serve -p my-angular-app,my-nest-app --parallel=2",
+    "db:up": "docker-compose up -d",
+    "db:down": "docker-compose down",
+    "db:reset": "docker-compose down -v && docker-compose up -d"
   },
   "private": true,
   "devDependencies": {
