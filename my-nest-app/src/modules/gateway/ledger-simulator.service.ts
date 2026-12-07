@@ -107,6 +107,7 @@ export class LedgerSimulatorService implements OnModuleInit {
           $set: {
             balance: state.currentBalance,
             available_balance: state.currentBalance,
+            seq: state.seq,
           },
         }
       ),
@@ -195,6 +196,7 @@ export class LedgerSimulatorService implements OnModuleInit {
           $set: {
             balance: state.currentBalance,
             available_balance: state.currentBalance,
+            seq: state.seq,
           },
         }
       ),
@@ -219,6 +221,7 @@ export class LedgerSimulatorService implements OnModuleInit {
         tag: 'BTC',
         balance: 3.75,
         available_balance: 3.75,
+        seq: 3,
       },
       {
         _id: savingsId,
@@ -227,6 +230,7 @@ export class LedgerSimulatorService implements OnModuleInit {
         tag: 'BTC',
         balance: 5.5,
         available_balance: 5.5,
+        seq: 2,
       },
       {
         _id: tradingId,
@@ -235,6 +239,7 @@ export class LedgerSimulatorService implements OnModuleInit {
         tag: 'BTC',
         balance: 1.8,
         available_balance: 1.8,
+        seq: 2,
       },
     ]);
 
