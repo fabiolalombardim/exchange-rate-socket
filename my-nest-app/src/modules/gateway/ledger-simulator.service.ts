@@ -107,6 +107,7 @@ export class LedgerSimulatorService implements OnModuleInit {
           $set: {
             balance: state.currentBalance,
             available_balance: state.currentBalance,
+            seq: state.seq,
           },
         }
       ),
@@ -125,6 +126,85 @@ export class LedgerSimulatorService implements OnModuleInit {
     };
   }
 
+  async generateBurst(
+    count: number,
+    accountId?: string
+  ): Promise<SequencedBalanceUpdate[]> {
+    if (this.ledgers.size === 0) {
+      await this.syncFromDatabase();
+    }
+    const ids = this.getAccountIds();
+    if (ids.length === 0 || count <= 0) return [];
+
+    const targetId =
+      accountId && this.ledgers.has(accountId) ? accountId : ids[0];
+    const state = this.ledgers.get(targetId)!;
+
+    const events: SequencedBalanceUpdate[] = [];
+    const txs: Array<{
+      confirmed_date: string;
+      order_id: string;
+      tx_type: '1' | '2';
+      debit: number;
+      credit: number;
+      balance: number;
+    }> = [];
+
+    const nowBase = Date.now();
+    for (let i = 0; i < count; i++) {
+      state.seq += 1;
+      const isCredit = state.currentBalance < 0.5 || Math.random() >= 0.4;
+      const amount = Number((0.05 + Math.random() * 0.45).toFixed(2));
+      const credit = isCredit ? amount : 0;
+      const debit = isCredit ? 0 : Math.min(amount, state.currentBalance);
+      state.currentBalance = Number(
+        (state.currentBalance + credit - debit).toFixed(2)
+      );
+
+      const tx = {
+        confirmed_date: new Date(nowBase + i).toISOString(),
+        order_id: `ORD-${nowBase}-${state.seq}`,
+        tx_type: isCredit ? ('1' as const) : ('2' as const),
+        debit,
+        credit,
+        balance: state.currentBalance,
+      };
+      txs.push(tx);
+      events.push({
+        accountId: targetId,
+        seq: state.seq,
+        order_id: tx.order_id,
+        tx_type: tx.tx_type,
+        debit: tx.debit,
+        credit: tx.credit,
+        confirmed_date: tx.confirmed_date,
+        openingBalance: state.openingBalance,
+        newAvailableBalance: state.currentBalance,
+      });
+    }
+
+    const objectId = new Types.ObjectId(targetId);
+    await Promise.all([
+      this.trxModel.updateOne(
+        { account_id: objectId },
+        { $push: { txs: { $each: txs } } },
+        { upsert: true }
+      ),
+      this.accountModel.updateOne(
+        { _id: objectId },
+        {
+          $set: {
+            balance: state.currentBalance,
+            available_balance: state.currentBalance,
+            seq: state.seq,
+          },
+        }
+      ),
+    ]);
+
+    return events;
+  }
+
   async resetToSeed(): Promise<void> {
     const mainId = new Types.ObjectId('66f5b8abfb32e528cb811ce5');
     const savingsId = new Types.ObjectId('66f5b8abfb32e528cb811ce6');
@@ -141,6 +221,7 @@ export class LedgerSimulatorService implements OnModuleInit {
         tag: 'BTC',
         balance: 3.75,
         available_balance: 3.75,
+        seq: 3,
       },
       {
         _id: savingsId,
@@ -149,6 +230,7 @@ export class LedgerSimulatorService implements OnModuleInit {
         tag: 'BTC',
         balance: 5.5,
         available_balance: 5.5,
+        seq: 2,
       },
       {
         _id: tradingId,
@@ -157,6 +239,7 @@ export class LedgerSimulatorService implements OnModuleInit {
         tag: 'BTC',
         balance: 1.8,
         available_balance: 1.8,
+        seq: 2,
       },
     ]);
 

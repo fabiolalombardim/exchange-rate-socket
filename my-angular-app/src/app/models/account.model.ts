@@ -9,4 +9,5 @@ export interface Account {
   available_balance_in_usd?: number;
   exchange_rate?: number;
   last_balance?: number;
+  seq?: number;
 }

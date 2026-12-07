@@ -51,11 +51,7 @@ export class SocketGateway implements OnGatewayInit {
     const ids = this.simulator.getAccountIds();
     const targetId = options.accountId || (ids.length > 0 ? getRandomItem(ids) : undefined);
 
-    const generated: SequencedBalanceUpdate[] = [];
-    for (let i = 0; i < options.count; i++) {
-      const ev = await this.simulator.generateNextEvent(targetId);
-      if (ev) generated.push(ev);
-    }
+    const generated = await this.simulator.generateBurst(options.count, targetId);
 
     // Inject dropped events (saved in DB for snapshot recovery, omitted from socket stream)
     let toEmit = [...generated];
