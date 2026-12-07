@@ -19,6 +19,7 @@ import type { BurstRequest, DisconnectRequest } from './simulate.controller';
 export class SocketGateway implements OnGatewayInit {
   @WebSocketServer() server: Server;
   private exchangeRate: number;
+  private lastManualFaultAt = 0;
 
   constructor(private readonly simulator: LedgerSimulatorService) {}
 
@@ -46,6 +47,7 @@ export class SocketGateway implements OnGatewayInit {
   }
 
   async emitBurst(options: Required<Omit<BurstRequest, 'accountId'>> & { accountId?: string }) {
+    this.lastManualFaultAt = Date.now();
     const ids = this.simulator.getAccountIds();
     const targetId = options.accountId || (ids.length > 0 ? getRandomItem(ids) : undefined);
 
@@ -99,10 +101,13 @@ export class SocketGateway implements OnGatewayInit {
   }
 
   async forceDisconnectAndBurst(options: DisconnectRequest) {
+    this.lastManualFaultAt = Date.now();
     const durationMs = options.durationMs ?? 1500;
     const burstCount = options.burstDuringDisconnect ?? 15;
 
-    this.server.disconnectSockets(true);
+    for (const [, socket] of this.server.sockets.sockets) {
+      socket.conn.close();
+    }
 
     const generated: SequencedBalanceUpdate[] = [];
     for (let i = 0; i < burstCount; i++) {
@@ -139,6 +144,7 @@ export class SocketGateway implements OnGatewayInit {
 
   private startBalanceUpdates() {
     interval(10000).subscribe(async () => {
+      if (Date.now() - this.lastManualFaultAt < 15000) return;
       const ids = this.simulator.getAccountIds();
       if (ids.length === 0) return;
       const accountId = getRandomItem(ids);

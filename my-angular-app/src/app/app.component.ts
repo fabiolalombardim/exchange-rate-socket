@@ -16,6 +16,11 @@ export class AppComponent implements OnInit, OnDestroy {
   private rafId: number | null = null;
   private lastTimestamp = 0;
   private perfObserver: PerformanceObserver | null = null;
+  private onVisibilityChange = () => {
+    if (document.hidden) {
+      this.lastTimestamp = 0;
+    }
+  };
 
   constructor(
     private readonly ngZone: NgZone,
@@ -24,6 +29,7 @@ export class AppComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    document.addEventListener('visibilitychange', this.onVisibilityChange);
     this.startFrameMonitor();
     this.startLongTaskMonitor();
   }
@@ -31,7 +37,7 @@ export class AppComponent implements OnInit, OnDestroy {
   private startFrameMonitor(): void {
     this.ngZone.runOutsideAngular(() => {
       const tick = (now: number) => {
-        if (this.lastTimestamp > 0) {
+        if (!document.hidden && this.lastTimestamp > 0) {
           const delta = Number((now - this.lastTimestamp).toFixed(1));
           this.lastFrameMs = delta;
           if (delta > this.maxFrameMs) {
@@ -40,7 +46,7 @@ export class AppComponent implements OnInit, OnDestroy {
             });
           }
         }
-        this.lastTimestamp = now;
+        this.lastTimestamp = document.hidden ? 0 : now;
         this.rafId = requestAnimationFrame(tick);
       };
       this.rafId = requestAnimationFrame(tick);
@@ -122,6 +128,7 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
+    document.removeEventListener('visibilitychange', this.onVisibilityChange);
     if (this.rafId !== null) cancelAnimationFrame(this.rafId);
     if (this.perfObserver) this.perfObserver.disconnect();
   }
