@@ -9,7 +9,7 @@
     <span *ngIf="lastFaultStatus" class="status">{{ lastFaultStatus }}</span>
   </div>
   <div class="actions">
-    <button type="button" (click)="triggerBurst(false)">Burst (300 &#64; 1ms)</button>
+    <button type="button" (click)="triggerBurst(false)">Burst (1000 &#64; 0ms)</button>
     <button type="button" (click)="triggerBurst(true)">Faulty Burst (Drop+Dup+OOO)</button>
     <button type="button" (click)="triggerDisconnect()">Force Disconnect</button>
     <button type="button" (click)="resetMetrics()">Reset Metrics</button>

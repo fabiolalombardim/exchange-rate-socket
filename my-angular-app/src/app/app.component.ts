@@ -35,7 +35,9 @@ export class AppComponent implements OnInit, OnDestroy {
           const delta = Number((now - this.lastTimestamp).toFixed(1));
           this.lastFrameMs = delta;
           if (delta > this.maxFrameMs) {
-            this.maxFrameMs = delta;
+            this.ngZone.run(() => {
+              this.maxFrameMs = delta;
+            });
           }
         }
         this.lastTimestamp = now;
@@ -49,10 +51,16 @@ export class AppComponent implements OnInit, OnDestroy {
     if (typeof PerformanceObserver === 'undefined') return;
     try {
       this.perfObserver = new PerformanceObserver((list) => {
+        let added = 0;
         for (const entry of list.getEntries()) {
           if (entry.duration > 50) {
-            this.longTaskCount += 1;
+            added += 1;
           }
+        }
+        if (added > 0) {
+          this.ngZone.run(() => {
+            this.longTaskCount += added;
+          });
         }
       });
       this.perfObserver.observe({ entryTypes: ['longtask'] });
@@ -69,9 +77,10 @@ export class AppComponent implements OnInit, OnDestroy {
   }
 
   triggerBurst(faulty: boolean): void {
+    const accountId = '66f5b8abfb32e528cb811ce5';
     const body = faulty
-      ? { count: 100, intervalMs: 5, duplicates: 10, outOfOrder: true, dropCount: 3 }
-      : { count: 300, intervalMs: 1, duplicates: 0, outOfOrder: false, dropCount: 0 };
+      ? { accountId, count: 100, intervalMs: 5, duplicates: 10, outOfOrder: true, dropCount: 3 }
+      : { accountId, count: 1000, intervalMs: 0, duplicates: 0, outOfOrder: false, dropCount: 0 };
 
     this.http
       .post<{ expectedBalance: number; lastSeq: number }>(
@@ -80,7 +89,7 @@ export class AppComponent implements OnInit, OnDestroy {
       )
       .subscribe({
         next: (res) => {
-          this.lastFaultStatus = `Burst sent (lastSeq=${res.lastSeq}, expected=${res.expectedBalance})`;
+          this.lastFaultStatus = `Main BTC Wallet | lastSeq=${res.lastSeq} | expected=${res.expectedBalance}`;
         },
         error: () => {
           this.lastFaultStatus = 'Burst request failed';
@@ -92,11 +101,11 @@ export class AppComponent implements OnInit, OnDestroy {
     this.http
       .post<{ expectedBalance: number; lastSeq: number }>(
         `${this.configService.apiUrl}/simulate/disconnect`,
-        { durationMs: 1500, burstDuringDisconnect: 15 }
+        { accountId: '66f5b8abfb32e528cb811ce5', durationMs: 1500, burstDuringDisconnect: 15 }
       )
       .subscribe({
         next: (res) => {
-          this.lastFaultStatus = `Disconnect burst (lastSeq=${res.lastSeq}, expected=${res.expectedBalance})`;
+          this.lastFaultStatus = `Main BTC Wallet (disconnect) | lastSeq=${res.lastSeq} | expected=${res.expectedBalance}`;
         },
         error: () => {
           this.lastFaultStatus = 'Disconnect request failed';

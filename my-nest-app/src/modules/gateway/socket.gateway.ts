@@ -112,6 +112,7 @@ export class SocketGateway implements OnGatewayInit {
 
     const last = generated[generated.length - 1];
     return {
+      accountId: last?.accountId ?? options.accountId ?? null,
       disconnectedForMs: durationMs,
       missedEventsGenerated: generated.length,
       expectedBalance: last?.newAvailableBalance ?? null,
