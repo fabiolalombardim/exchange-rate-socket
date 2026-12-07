@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 import {
   combineLatest,
-  exhaustMap,
   map,
   merge,
   Observable,
   of,
   shareReplay,
+  switchMap,
 } from 'rxjs';
 import { Account } from '../models/account.model';
 import { AccountService } from './account.service';
@@ -25,7 +25,7 @@ export class LedgerStoreService {
       this.socketService.reconnected$,
       this.socketService.balanceUpdate$
     ).pipe(
-      exhaustMap(() => this.accountService.getAccounts())
+      switchMap(() => this.accountService.getAccounts())
     );
 
     this.accounts$ = combineLatest([
