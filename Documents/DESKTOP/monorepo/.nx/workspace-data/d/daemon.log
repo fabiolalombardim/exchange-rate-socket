@@ -1,0 +1,325 @@
+[NX Daemon Server] - 2026-12-07T22:56:49.353Z - Started listening on: /var/folders/gt/_r1q8r_n1js7wkvq04jwzhh40000gn/T/c60d3a4d6abecea9982a/d.sock
+[NX Daemon Server] - 2026-12-07T22:56:49.354Z - [WATCHER]: Subscribed to changes within: /Users/fabiolalombardi/Documents/DESKTOP/monorepo (native)
+[NX Daemon Server] - 2026-12-07T22:56:49.355Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-07T22:56:49.355Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-12-07T22:56:49.356Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-07T22:56:49.357Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-07T22:56:49.586Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-12-07T22:56:49.586Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-07T22:56:49.586Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-07T22:56:49.594Z - Time taken for 'loadNxPlugins' 227.89458300173283ms
+[NX Daemon Server] - 2026-12-07T22:56:49.594Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-12-07T22:56:49.594Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-07T22:56:49.594Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-07T22:56:49.595Z - Established a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-07T22:56:49.596Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.596Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.596Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:49.597Z - [REQUEST]: Responding to the client. handleGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.597Z - Done responding to the client handleGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.597Z - Handled GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:49.597Z - Closed a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-07T22:56:49.597Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-07T22:56:49.714Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.714Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.714Z - Handled HASH_GLOB. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:49.715Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.715Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.715Z - Handled HASH_GLOB. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:49.717Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.717Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.717Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:49.718Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.718Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:56:49.718Z - Handled HASH_GLOB. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:50.347Z - Time taken for 'build-project-configs' 746.4952500015497ms
+[NX Daemon Server] - 2026-12-07T22:56:50.417Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-12-07T22:56:50.417Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-07T22:56:50.418Z - Time taken for 'total for creating and serializing project graph' 1059.7293750047684ms
+[NX Daemon Server] - 2026-12-07T22:56:50.420Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-07T22:56:50.420Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1060. Response time: 3.
+[NX Daemon Server] - 2026-12-07T22:56:50.461Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-12-07T22:56:50.462Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-12-07T22:56:50.462Z - Handled HASH_TASKS. Handling time: 12. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:56:50.716Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-07T22:56:50.716Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-07T22:56:50.717Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-07T22:56:50.718Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-07T22:56:50.719Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-07T22:56:50.720Z - Time taken for 'total for creating and serializing project graph' 0.341499999165535ms
+[NX Daemon Server] - 2026-12-07T22:56:50.723Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-07T22:56:50.723Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-12-07T22:56:52.963Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-12-07T22:56:52.964Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-12-07T22:56:52.964Z - Handled RECORD_OUTPUTS_HASH. Handling time: 3. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:56:53.162Z - Established a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-07T22:56:53.163Z - Closed a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-07T22:56:53.163Z - Established a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-07T22:56:53.164Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-07T22:56:53.164Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-07T22:56:53.166Z - Time taken for 'total for creating and serializing project graph' 0.2112089991569519ms
+[NX Daemon Server] - 2026-12-07T22:56:53.169Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-07T22:56:53.169Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-12-07T22:56:53.172Z - Established a connection. Number of open connections: 6
+[NX Daemon Server] - 2026-12-07T22:56:53.344Z - Established a connection. Number of open connections: 7
+[NX Daemon Server] - 2026-12-07T22:56:53.345Z - Closed a connection. Number of open connections: 6
+[NX Daemon Server] - 2026-12-07T22:56:53.345Z - Established a connection. Number of open connections: 7
+[NX Daemon Server] - 2026-12-07T22:56:53.346Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-07T22:56:53.346Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-07T22:56:53.348Z - Time taken for 'total for creating and serializing project graph' 0.21095799654722214ms
+[NX Daemon Server] - 2026-12-07T22:56:53.351Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-07T22:56:53.351Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-12-07T22:56:53.380Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-12-07T22:56:53.381Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-12-07T22:56:53.381Z - Handled HASH_TASKS. Handling time: 6. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:56:53.412Z - [REQUEST]: Responding to the client. outputsHashesMatch
+[NX Daemon Server] - 2026-12-07T22:56:53.412Z - Done responding to the client outputsHashesMatch
+[NX Daemon Server] - 2026-12-07T22:56:53.412Z - Handled OUTPUTS_HASHES_MATCH. Handling time: 3. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:53.417Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-12-07T22:56:53.417Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-12-07T22:56:53.417Z - Handled RECORD_OUTPUTS_HASH. Handling time: 4. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:56:53.423Z - Closed a connection. Number of open connections: 6
+[NX Daemon Server] - 2026-12-07T22:57:09.531Z - [WATCHER]: my-angular-app/src/app/services/ledger-store.service.ts was modified
+[NX Daemon Server] - 2026-12-07T22:57:09.533Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T22:57:09.538Z - Time taken for 'changed-projects' 0.28312499821186066ms
+[NX Daemon Server] - 2026-12-07T22:57:09.644Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-12-07T22:57:09.662Z - [REQUEST]: my-angular-app/src/app/services/ledger-store.service.ts
+[NX Daemon Server] - 2026-12-07T22:57:09.662Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-07T22:57:09.725Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.725Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.725Z - Handled HASH_GLOB. Handling time: 23. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:57:09.725Z - Time taken for 'hash changed files from watcher' 8.627833001315594ms
+[NX Daemon Server] - 2026-12-07T22:57:09.742Z - [REQUEST]: Responding to the client. handleGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.743Z - Done responding to the client handleGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.743Z - Handled GLOB. Handling time: 2. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:57:09.776Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.783Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.783Z - Handled HASH_GLOB. Handling time: 1. Response time: 7.
+[NX Daemon Server] - 2026-12-07T22:57:09.794Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.794Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.795Z - Handled HASH_GLOB. Handling time: 1. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:57:09.801Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.801Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.801Z - Handled HASH_GLOB. Handling time: 4. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:57:09.806Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.806Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:09.806Z - Handled HASH_GLOB. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:57:09.837Z - Time taken for 'build-project-configs' 142.46479199826717ms
+[NX Daemon Server] - 2026-12-07T22:57:09.926Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-12-07T22:57:09.926Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX Daemon Server] - 2026-12-07T22:57:09.926Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-12-07T22:57:09.926Z - Time taken for 'total execution time for createProjectGraph()' 86.25812499970198ms
+[NX Daemon Server] - 2026-12-07T22:57:35.847Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T22:57:35.852Z - [WATCHER]: my-angular-app/src/app/services/ledger-store.service.ts was modified
+[NX Daemon Server] - 2026-12-07T22:57:35.856Z - Time taken for 'changed-projects' 1.404790997505188ms
+[NX Daemon Server] - 2026-12-07T22:57:36.062Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-12-07T22:57:36.064Z - [REQUEST]: my-angular-app/src/app/services/ledger-store.service.ts
+[NX Daemon Server] - 2026-12-07T22:57:36.064Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-07T22:57:36.084Z - Time taken for 'hash changed files from watcher' 3.0276249945163727ms
+[NX Daemon Server] - 2026-12-07T22:57:36.131Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.131Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.131Z - Handled HASH_GLOB. Handling time: 3. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:57:36.136Z - [REQUEST]: Responding to the client. handleGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.136Z - Done responding to the client handleGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.136Z - Handled GLOB. Handling time: 4. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:57:36.157Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.174Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.174Z - Handled HASH_GLOB. Handling time: 5. Response time: 17.
+[NX Daemon Server] - 2026-12-07T22:57:36.194Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.197Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.197Z - Handled HASH_GLOB. Handling time: 15. Response time: 3.
+[NX Daemon Server] - 2026-12-07T22:57:36.206Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.207Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.207Z - Handled HASH_GLOB. Handling time: 4. Response time: 2.
+[NX Daemon Server] - 2026-12-07T22:57:36.215Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.215Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:57:36.215Z - Handled HASH_GLOB. Handling time: 4. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:57:36.240Z - Time taken for 'build-project-configs' 155.85579200088978ms
+[NX Daemon Server] - 2026-12-07T22:57:36.398Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-12-07T22:57:36.398Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX Daemon Server] - 2026-12-07T22:57:36.398Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-12-07T22:57:36.398Z - Time taken for 'total execution time for createProjectGraph()' 147.76150000095367ms
+[NX Daemon Server] - 2026-12-07T22:58:03.119Z - [WATCHER]: my-angular-app/src/app/services/ledger-store.service.ts was modified
+[NX Daemon Server] - 2026-12-07T22:58:03.122Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T22:58:03.125Z - Time taken for 'changed-projects' 0.24045899510383606ms
+[NX Daemon Server] - 2026-12-07T22:58:03.522Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-12-07T22:58:03.522Z - [REQUEST]: my-angular-app/src/app/services/ledger-store.service.ts
+[NX Daemon Server] - 2026-12-07T22:58:03.522Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-07T22:58:03.529Z - Time taken for 'hash changed files from watcher' 0.3267499953508377ms
+[NX Daemon Server] - 2026-12-07T22:58:03.534Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.535Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.535Z - Handled HASH_GLOB. Handling time: 1. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:58:03.537Z - [REQUEST]: Responding to the client. handleGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.538Z - Done responding to the client handleGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.538Z - Handled GLOB. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-12-07T22:58:03.543Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.543Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.543Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:58:03.550Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.550Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.550Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:58:03.552Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.552Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.552Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:58:03.577Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.577Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T22:58:03.577Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T22:58:03.598Z - Time taken for 'build-project-configs' 70.65262499451637ms
+[NX Daemon Server] - 2026-12-07T22:58:03.632Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-12-07T22:58:03.632Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX Daemon Server] - 2026-12-07T22:58:03.632Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-12-07T22:58:03.632Z - Time taken for 'total execution time for createProjectGraph()' 28.10479199886322ms
+[NX Daemon Server] - 2026-12-07T23:04:57.407Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T23:43:34.997Z - [WATCHER]: my-angular-app/src/app/services/ledger-store.service.ts was modified
+[NX Daemon Server] - 2026-12-07T23:43:35.016Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T23:43:35.016Z - Time taken for 'changed-projects' 16.35724999755621ms
+[NX Daemon Server] - 2026-12-07T23:43:35.197Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T23:43:35.803Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-12-07T23:43:35.804Z - [REQUEST]: my-angular-app/src/app/services/ledger-store.service.ts
+[NX Daemon Server] - 2026-12-07T23:43:35.804Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-07T23:43:35.814Z - Time taken for 'hash changed files from watcher' 2.7737499997019768ms
+[NX Daemon Server] - 2026-12-07T23:43:35.818Z - [REQUEST]: Responding to the client. handleGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.819Z - Done responding to the client handleGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.819Z - Handled GLOB. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-12-07T23:43:35.822Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.823Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.823Z - Handled HASH_GLOB. Handling time: 1. Response time: 1.
+[NX Daemon Server] - 2026-12-07T23:43:35.827Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.827Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.827Z - Handled HASH_GLOB. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-12-07T23:43:35.832Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.832Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.833Z - Handled HASH_GLOB. Handling time: 4. Response time: 1.
+[NX Daemon Server] - 2026-12-07T23:43:35.849Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.850Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.850Z - Handled HASH_GLOB. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-12-07T23:43:35.867Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.867Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-07T23:43:35.867Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-07T23:43:35.885Z - Time taken for 'build-project-configs' 61.46079199761152ms
+[NX Daemon Server] - 2026-12-07T23:43:35.951Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-12-07T23:43:35.951Z - [SYNC]: project graph hash is the same, not collecting task sync generators
+[NX Daemon Server] - 2026-12-07T23:43:35.951Z - [SYNC]: nx.json hash is the same, not collecting global sync generators
+[NX Daemon Server] - 2026-12-07T23:43:35.952Z - Time taken for 'total execution time for createProjectGraph()' 58.78991699963808ms
+[NX Daemon Server] - 2026-12-07T23:45:59.041Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-07T23:51:51.621Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-08T00:02:45.995Z - [WATCHER]: Processing file changes in outputs
+[NX Daemon Server] - 2026-12-08T00:02:45.996Z - Closed a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-08T00:02:45.997Z - Closed a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-08T00:02:45.997Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-08T00:02:45.997Z - Closed a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-12-08T00:02:45.997Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-08T00:02:45.997Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-12-08T00:02:46.005Z - [WATCHER]: Stopping the watcher for /Users/fabiolalombardi/Documents/DESKTOP/monorepo (sources)
+[NX Daemon Server] - 2026-12-08T00:02:46.005Z - [WATCHER]: Stopping the watcher for /Users/fabiolalombardi/Documents/DESKTOP/monorepo (outputs)
+[NX Daemon Server] - 2026-12-08T00:02:46.007Z - Server stopped because: "NX_VERSION_CHANGED"
+node:internal/modules/cjs/loader:1143
+  throw err;
+  ^
+
+Error: Cannot find module '/Users/fabiolalombardi/Documents/DESKTOP/monorepo/node_modules/nx/src/daemon/server/start.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1140:15)
+    at Module._load (node:internal/modules/cjs/loader:981:27)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)
+    at node:internal/main/run_main_module:28:49 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v18.20.0
+[NX Daemon Server] - 2026-12-09T19:25:48.204Z - Started listening on: /var/folders/gt/_r1q8r_n1js7wkvq04jwzhh40000gn/T/c60d3a4d6abecea9982a/d.sock
+[NX Daemon Server] - 2026-12-09T19:25:48.206Z - [WATCHER]: Subscribed to changes within: /Users/fabiolalombardi/Documents/DESKTOP/monorepo (native)
+[NX Daemon Server] - 2026-12-09T19:25:48.212Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-09T19:25:48.213Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-12-09T19:25:48.213Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-09T19:25:48.214Z - [REQUEST]: Responding to the client. Shutdown initiated
+[NX Daemon Server] - 2026-12-09T19:25:48.214Z - Done responding to the client Shutdown initiated
+[NX Daemon Server] - 2026-12-09T19:25:48.214Z - Handled FORCE_SHUTDOWN. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:25:48.216Z - Closed a connection. Number of open connections: 0
+[NX Daemon Server] - 2026-12-09T19:25:48.217Z - [WATCHER]: Stopping the watcher for /Users/fabiolalombardi/Documents/DESKTOP/monorepo (sources)
+[NX Daemon Server] - 2026-12-09T19:25:48.217Z - [WATCHER]: Stopping the watcher for /Users/fabiolalombardi/Documents/DESKTOP/monorepo (outputs)
+[NX Daemon Server] - 2026-12-09T19:31:17.763Z - Started listening on: /private/var/folders/gt/_r1q8r_n1js7wkvq04jwzhh40000gn/T/c60d3a4d6abecea9982a/d.sock
+[NX Daemon Server] - 2026-12-09T19:31:17.766Z - [WATCHER]: Subscribed to changes within: /Users/fabiolalombardi/Documents/DESKTOP/monorepo (native)
+[NX Daemon Server] - 2026-12-09T19:31:17.767Z - Established a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-09T19:31:17.767Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-12-09T19:31:17.768Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-09T19:31:17.773Z - Closed a connection. Number of open connections: 1
+[NX Daemon Server] - 2026-12-09T19:31:18.115Z - [REQUEST]: Updated workspace context based on watched changes, recomputing project graph...
+[NX Daemon Server] - 2026-12-09T19:31:18.115Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-09T19:31:18.115Z - [REQUEST]: 
+[NX Daemon Server] - 2026-12-09T19:31:18.124Z - Time taken for 'loadNxPlugins' 345.2732920050621ms
+[NX Daemon Server] - 2026-12-09T19:31:18.124Z - Established a connection. Number of open connections: 2
+[NX Daemon Server] - 2026-12-09T19:31:18.124Z - Established a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-09T19:31:18.125Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-09T19:31:18.126Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.126Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.126Z - Handled HASH_GLOB. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:18.126Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-09T19:31:18.126Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-09T19:31:18.127Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-09T19:31:18.127Z - [REQUEST]: Responding to the client. handleGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.128Z - Done responding to the client handleGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.128Z - Handled GLOB. Handling time: 0. Response time: 1.
+[NX Daemon Server] - 2026-12-09T19:31:18.281Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.281Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.281Z - Handled HASH_GLOB. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:18.282Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.282Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.282Z - Handled HASH_GLOB. Handling time: 0. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:18.284Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.284Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.284Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:18.285Z - [REQUEST]: Responding to the client. handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.285Z - Done responding to the client handleHashGlob
+[NX Daemon Server] - 2026-12-09T19:31:18.285Z - Handled HASH_GLOB. Handling time: 1. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:18.970Z - Time taken for 'build-project-configs' 839.7129170000553ms
+[NX Daemon Server] - 2026-12-09T19:31:19.053Z - [SYNC]: collect registered sync generators
+[NX Daemon Server] - 2026-12-09T19:31:19.053Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-09T19:31:19.054Z - Time taken for 'total for creating and serializing project graph' 1284.5923340022564ms
+[NX Daemon Server] - 2026-12-09T19:31:19.056Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-09T19:31:19.056Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 1285. Response time: 3.
+[NX Daemon Server] - 2026-12-09T19:31:19.104Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-12-09T19:31:19.105Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-12-09T19:31:19.105Z - Handled HASH_TASKS. Handling time: 15. Response time: 1.
+[NX Daemon Server] - 2026-12-09T19:31:19.407Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-09T19:31:19.407Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-09T19:31:19.408Z - Established a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-09T19:31:19.409Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-09T19:31:19.409Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-09T19:31:19.411Z - Time taken for 'total for creating and serializing project graph' 0.22641700506210327ms
+[NX Daemon Server] - 2026-12-09T19:31:19.414Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-09T19:31:19.414Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 5.
+[NX Daemon Server] - 2026-12-09T19:31:22.143Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-12-09T19:31:22.143Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-12-09T19:31:22.144Z - Handled RECORD_OUTPUTS_HASH. Handling time: 3. Response time: 1.
+[NX Daemon Server] - 2026-12-09T19:31:22.359Z - Established a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-09T19:31:22.360Z - Established a connection. Number of open connections: 6
+[NX Daemon Server] - 2026-12-09T19:31:22.360Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-09T19:31:22.360Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-09T19:31:22.362Z - Time taken for 'total for creating and serializing project graph' 0.225458025932312ms
+[NX Daemon Server] - 2026-12-09T19:31:22.362Z - Closed a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-09T19:31:22.379Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-09T19:31:22.379Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 19.
+[NX Daemon Server] - 2026-12-09T19:31:22.383Z - Established a connection. Number of open connections: 6
+[NX Daemon Server] - 2026-12-09T19:31:22.602Z - Established a connection. Number of open connections: 7
+[NX Daemon Server] - 2026-12-09T19:31:22.604Z - Established a connection. Number of open connections: 8
+[NX Daemon Server] - 2026-12-09T19:31:22.604Z - Closed a connection. Number of open connections: 7
+[NX Daemon Server] - 2026-12-09T19:31:22.604Z - [REQUEST]: Client Request for Project Graph Received
+[NX Daemon Server] - 2026-12-09T19:31:22.604Z - [REQUEST]: Responding to the client. project-graph
+[NX Daemon Server] - 2026-12-09T19:31:22.606Z - Time taken for 'total for creating and serializing project graph' 0.18483299016952515ms
+[NX Daemon Server] - 2026-12-09T19:31:22.612Z - Done responding to the client project-graph
+[NX Daemon Server] - 2026-12-09T19:31:22.612Z - Handled REQUEST_PROJECT_GRAPH. Handling time: 0. Response time: 8.
+[NX Daemon Server] - 2026-12-09T19:31:22.649Z - [REQUEST]: Responding to the client. handleHashTasks
+[NX Daemon Server] - 2026-12-09T19:31:22.650Z - Done responding to the client handleHashTasks
+[NX Daemon Server] - 2026-12-09T19:31:22.650Z - Handled HASH_TASKS. Handling time: 8. Response time: 1.
+[NX Daemon Server] - 2026-12-09T19:31:22.682Z - [REQUEST]: Responding to the client. outputsHashesMatch
+[NX Daemon Server] - 2026-12-09T19:31:22.682Z - Done responding to the client outputsHashesMatch
+[NX Daemon Server] - 2026-12-09T19:31:22.682Z - Handled OUTPUTS_HASHES_MATCH. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:22.685Z - [REQUEST]: Responding to the client. recordOutputsHash
+[NX Daemon Server] - 2026-12-09T19:31:22.685Z - Done responding to the client recordOutputsHash
+[NX Daemon Server] - 2026-12-09T19:31:22.685Z - Handled RECORD_OUTPUTS_HASH. Handling time: 2. Response time: 0.
+[NX Daemon Server] - 2026-12-09T19:31:22.691Z - Closed a connection. Number of open connections: 6
+[NX Daemon Server] - 2026-12-09T19:31:32.097Z - Closed a connection. Number of open connections: 5
+[NX Daemon Server] - 2026-12-09T19:31:32.098Z - Closed a connection. Number of open connections: 4
+[NX Daemon Server] - 2026-12-09T19:31:32.099Z - Closed a connection. Number of open connections: 3
+[NX Daemon Server] - 2026-12-09T19:31:32.255Z - Closed a connection. Number of open connections: 2

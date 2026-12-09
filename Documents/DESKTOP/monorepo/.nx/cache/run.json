@@ -1,0 +1,21 @@
+{
+  "run": {
+    "command": "nx run my-nest-app:build:development",
+    "startTime": "2026-12-09T19:31:22.651Z",
+    "endTime": "2026-12-09T19:31:22.686Z",
+    "inner": false
+  },
+  "tasks": [
+    {
+      "taskId": "my-nest-app:build",
+      "target": "build",
+      "projectName": "my-nest-app",
+      "hash": "6542073135475060837",
+      "startTime": "2026-12-09T19:31:22.655Z",
+      "endTime": "2026-12-09T19:31:22.682Z",
+      "params": "",
+      "cacheStatus": "local-cache-hit",
+      "status": 0
+    }
+  ]
+}
