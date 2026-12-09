@@ -5,7 +5,7 @@ import { BalanceRegistry } from '../models/balance-registry';
 import { ConfigService } from './config.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class SocketService {
   private socket = io('http://localhost:3000');
@@ -15,7 +15,18 @@ export class SocketService {
   private balanceUpdateSubject = new Subject<BalanceRegistry>();
   balanceUpdate$ = this.balanceUpdateSubject.asObservable();
 
+  private reconnectedSubject = new Subject<void>();
+  reconnected$ = this.reconnectedSubject.asObservable();
+  private hasConnected = false;
+
   constructor(private configService: ConfigService) {
+    this.socket.on('connect', () => {
+      if (this.hasConnected) {
+        this.reconnectedSubject.next();
+      }
+      this.hasConnected = true;
+    });
+
     this.socket.on('exchangeRate', (exchangeRate: number) => {
       this.exchangeRateSubject.next(exchangeRate);
     });
