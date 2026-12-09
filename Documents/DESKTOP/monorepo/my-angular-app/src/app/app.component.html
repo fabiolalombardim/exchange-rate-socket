@@ -1,0 +1,20 @@
+<div class="dev-telemetry-bar">
+  <div class="metrics">
+    <span [class.warn]="maxFrameMs > 16.7">
+      Max Frame: <strong>{{ maxFrameMs }} ms</strong>
+    </span>
+    <span [class.warn]="longTaskCount > 0">
+      Long Tasks (&gt;50ms): <strong>{{ longTaskCount }}</strong>
+    </span>
+    <span *ngIf="lastFaultStatus" class="status">{{ lastFaultStatus }}</span>
+  </div>
+  <div class="actions">
+    <button type="button" (click)="triggerBurst(false)">Burst (3000 &#64; 0ms)</button>
+    <button type="button" (click)="triggerBurst(true)">Faulty Burst (Drop+Dup+OOO)</button>
+    <button type="button" (click)="triggerDisconnect()">Force Disconnect</button>
+    <button type="button" (click)="resetMetrics()">Reset Metrics</button>
+    <button type="button" (click)="resetDatabase()">Reset DB</button>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

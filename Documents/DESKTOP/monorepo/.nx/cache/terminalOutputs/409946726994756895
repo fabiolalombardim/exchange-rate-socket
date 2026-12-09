@@ -1,0 +1,41 @@
+
+[2m> [22m[2mnx run[22m my-nest-app:build  [2m[existing outputs match the cache, left as is][22m
+
+[2m> [22mwebpack-cli build --node-env=production
+
+chunk (runtime: main) [1m[32mmain.js[39m[22m (main) 32.9 KiB [1m[33m[entry][39m[22m [1m[32m[rendered][39m[22m
+webpack compiled [1m[32msuccessfully[39m[22m (07634df07d91e6c5)
+
+
+
+[0m[7m[1m[32m NX [39m[22m[27m[0m  [32mSuccessfully ran target [1mbuild[22m for project my-nest-app[39m
+
+[2mNx read the output from the cache instead of running the command for 1 out of 1 tasks.[22m
+
+[1m[31mDebugger listening on ws://localhost:9229/e2257b97-eb3b-487a-ae98-39ae51aea067[39m[22m
+[1m[31mDebugger listening on ws://localhost:9229/e2257b97-eb3b-487a-ae98-39ae51aea067[39m[22m
+[1m[31mFor help, see: https://nodejs.org/en/docs/inspector[39m[22m
+[1m[31m[39m[22m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +13ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseCoreModule dependencies initialized[39m[38;5;3m +20ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMongooseModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAccountModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTransactionModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[WebSocketsController] [39m[32mSocketGateway subscribed to the "triggerBurst" message[39m[38;5;3m +19ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/api/accounts}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/accounts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/accounts/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mTransactionsController {/api/transactions}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/transactions/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSimulateController {/api/simulate}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/simulate/burst, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/simulate/disconnect, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/simulate/reset, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +69ms[39m
+[32m[Nest] 92330  - [39m07/12/2026, 11:56:54 pm [32m    LOG[39m [32m🚀 Application is running on: http://localhost:3000/api[39m
+[1m[31mWatch error: Daemon closed the connection[39m[22m

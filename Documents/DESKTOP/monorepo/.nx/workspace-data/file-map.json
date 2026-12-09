@@ -1,0 +1,729 @@
+{
+  "version": "6.0",
+  "nxVersion": "19.8.2",
+  "deps": {
+    "@angular/animations": "~18.2.0",
+    "@angular/cdk": "^18.2.6",
+    "@angular/common": "~18.2.0",
+    "@angular/compiler": "~18.2.0",
+    "@angular/core": "~18.2.0",
+    "@angular/flex-layout": "^15.0.0-beta.42",
+    "@angular/forms": "~18.2.0",
+    "@angular/material": "^18.2.6",
+    "@angular/platform-browser": "~18.2.0",
+    "@angular/platform-browser-dynamic": "~18.2.0",
+    "@angular/router": "~18.2.0",
+    "@nestjs/common": "^10.0.2",
+    "@nestjs/core": "^10.0.2",
+    "@nestjs/mongoose": "^10.0.10",
+    "@nestjs/platform-express": "^10.0.2",
+    "@nestjs/platform-socket.io": "^10.4.4",
+    "@nestjs/websockets": "^10.4.4",
+    "axios": "^1.6.0",
+    "chance": "^1.1.12",
+    "mongoose": "^8.6.4",
+    "reflect-metadata": "^0.1.13",
+    "rxjs": "~7.8.0",
+    "socket.io": "^4.8.0",
+    "socket.io-client": "^4.8.0",
+    "zone.js": "~0.14.3",
+    "@angular-devkit/build-angular": "~18.2.0",
+    "@angular-devkit/core": "~18.2.0",
+    "@angular-devkit/schematics": "~18.2.0",
+    "@angular/cli": "~18.2.0",
+    "@angular/compiler-cli": "~18.2.0",
+    "@angular/language-service": "~18.2.0",
+    "@eslint/js": "^9.8.0",
+    "@nestjs/schematics": "^10.0.1",
+    "@nestjs/testing": "^10.0.2",
+    "@nx/angular": "^19.8.2",
+    "@nx/eslint": "19.8.2",
+    "@nx/eslint-plugin": "19.8.2",
+    "@nx/jest": "19.8.2",
+    "@nx/js": "19.8.2",
+    "@nx/nest": "^19.8.2",
+    "@nx/node": "19.8.2",
+    "@nx/web": "19.8.2",
+    "@nx/webpack": "19.8.2",
+    "@nx/workspace": "19.8.2",
+    "@schematics/angular": "~18.2.0",
+    "@swc-node/register": "~1.9.1",
+    "@swc/core": "~1.5.7",
+    "@swc/helpers": "~0.5.11",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^18.16.9",
+    "@typescript-eslint/utils": "^8.7.0",
+    "angular-eslint": "^18.3.0",
+    "concurrently": "^9.0.1",
+    "eslint": "^9.8.0",
+    "eslint-config-prettier": "^9.0.0",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "jest-environment-node": "^29.7.0",
+    "jest-preset-angular": "~14.1.0",
+    "nx": "19.8.2",
+    "prettier": "^2.6.2",
+    "ts-jest": "^29.1.0",
+    "ts-node": "10.9.1",
+    "tslib": "^2.3.0",
+    "typescript": "~5.5.2",
+    "typescript-eslint": "^8.0.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "pathMappings": {},
+  "nxJsonPlugins": [
+    {
+      "name": "@nx/webpack/plugin",
+      "options": {
+        "buildTargetName": "build",
+        "serveTargetName": "serve",
+        "previewTargetName": "preview"
+      }
+    },
+    {
+      "name": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "eslint:lint"
+      }
+    }
+  ],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": ".editorconfig",
+        "hash": "5443105041930014821"
+      },
+      {
+        "file": ".env.example",
+        "hash": "4484315390665352574"
+      },
+      {
+        "file": ".idea/.gitignore",
+        "hash": "4471463838501744574"
+      },
+      {
+        "file": ".idea/codeStyles/Project.xml",
+        "hash": "18097235675007435210"
+      },
+      {
+        "file": ".idea/codeStyles/codeStyleConfig.xml",
+        "hash": "4690022301721055948"
+      },
+      {
+        "file": ".idea/inspectionProfiles/Project_Default.xml",
+        "hash": "8912173605315939135"
+      },
+      {
+        "file": ".idea/modules.xml",
+        "hash": "6464289180104880176"
+      },
+      {
+        "file": ".idea/monorepo.iml",
+        "hash": "11872286644273118759"
+      },
+      {
+        "file": ".idea/prettier.xml",
+        "hash": "13711802271405639796"
+      },
+      {
+        "file": ".idea/vcs.xml",
+        "hash": "14721619479974801327"
+      },
+      {
+        "file": ".nxignore",
+        "hash": "9641722446476303142"
+      },
+      {
+        "file": ".prettierignore",
+        "hash": "5407418692668764289"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "16267754514737964994"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "4934098906304722861"
+      },
+      {
+        "file": "README.md",
+        "hash": "10461408768764803980"
+      },
+      {
+        "file": "docker-compose.yml",
+        "hash": "3198352093842412613"
+      },
+      {
+        "file": "docker/mongo-init/seed.js",
+        "hash": "8628456341148395887"
+      },
+      {
+        "file": "eslint.config.js",
+        "hash": "2478217381773231556"
+      },
+      {
+        "file": "jest.config.ts",
+        "hash": "3494843969422251966"
+      },
+      {
+        "file": "jest.preset.js",
+        "hash": "9430166341120122740"
+      },
+      {
+        "file": "nx.json",
+        "hash": "306947540033262286"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "6883041338593420175"
+      },
+      {
+        "file": "package.json",
+        "hash": "10558913865031918842"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "16936441711144470533"
+      }
+    ],
+    "projectFileMap": {
+      "my-nest-app": [
+        {
+          "file": "my-nest-app/eslint.config.js",
+          "hash": "17012108287991280227"
+        },
+        {
+          "file": "my-nest-app/jest.config.ts",
+          "hash": "11364169697266728305"
+        },
+        {
+          "file": "my-nest-app/project.json",
+          "hash": "8570005878836945031"
+        },
+        {
+          "file": "my-nest-app/src/app/app.controller.spec.ts",
+          "hash": "17253012488285307005",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/app/app.controller.ts",
+          "hash": "8340219393559360832",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/app/app.module.ts",
+          "hash": "12055861081425119794",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/app/app.service.spec.ts",
+          "hash": "8587461140686713758",
+          "deps": [
+            "npm:@nestjs/testing"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/app/app.service.ts",
+          "hash": "9967902337593410053",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "my-nest-app/src/main.ts",
+          "hash": "3640818201601019094",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/core"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/account/account.module.ts",
+          "hash": "9289537822988235747",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/account/account.schema.ts",
+          "hash": "14754220151670216159",
+          "deps": [
+            "npm:@nestjs/mongoose",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/account/account.service.ts",
+          "hash": "6622069356446182674",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/mongoose",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/gateway/ledger-simulator.service.ts",
+          "hash": "14814648094961141268",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/mongoose",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/gateway/simulate.controller.ts",
+          "hash": "13561853694893900397",
+          "deps": [
+            "npm:@nestjs/common"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/gateway/socket.gateway.ts",
+          "hash": "15614235297335079900",
+          "deps": [
+            "npm:@nestjs/websockets",
+            "npm:socket.io",
+            "npm:rxjs",
+            "npm:chance"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/transactions/transactions.controller.ts",
+          "hash": "2163755319465657471",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/transactions/transactions.module.ts",
+          "hash": "13296096022647434136",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/transactions/transactions.schema.ts",
+          "hash": "13934576319269790506",
+          "deps": [
+            "npm:@nestjs/mongoose",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/transactions/transactions.service.spec.ts",
+          "hash": "2751920565927211618",
+          "deps": [
+            "npm:@nestjs/testing",
+            "npm:@nestjs/mongoose",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/modules/transactions/transactions.service.ts",
+          "hash": "16748612812010271748",
+          "deps": [
+            "npm:@nestjs/common",
+            "npm:@nestjs/mongoose",
+            "npm:mongoose"
+          ]
+        },
+        {
+          "file": "my-nest-app/src/utils/utils.ts",
+          "hash": "14233090262126445832"
+        },
+        {
+          "file": "my-nest-app/tsconfig.app.json",
+          "hash": "12134917424893484864"
+        },
+        {
+          "file": "my-nest-app/tsconfig.json",
+          "hash": "9420862676426701392"
+        },
+        {
+          "file": "my-nest-app/tsconfig.spec.json",
+          "hash": "17313551537729802733"
+        },
+        {
+          "file": "my-nest-app/webpack.config.js",
+          "hash": "16112239574049080316",
+          "deps": [
+            "npm:@nx/webpack"
+          ]
+        }
+      ],
+      "my-angular-app": [
+        {
+          "file": "my-angular-app/eslint.config.js",
+          "hash": "6863544995924746399",
+          "deps": [
+            "npm:@nx/eslint-plugin"
+          ]
+        },
+        {
+          "file": "my-angular-app/jest.config.ts",
+          "hash": "7040415758767710584"
+        },
+        {
+          "file": "my-angular-app/project.json",
+          "hash": "14010465130180489325"
+        },
+        {
+          "file": "my-angular-app/proxy.conf.json",
+          "hash": "2736047909883033213"
+        },
+        {
+          "file": "my-angular-app/public/favicon.ico",
+          "hash": "9303420814833116677"
+        },
+        {
+          "file": "my-angular-app/src/app/app.component.html",
+          "hash": "11397254468108869549"
+        },
+        {
+          "file": "my-angular-app/src/app/app.component.scss",
+          "hash": "10812495361443524224"
+        },
+        {
+          "file": "my-angular-app/src/app/app.component.spec.ts",
+          "hash": "15579110292774168664",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/app.component.ts",
+          "hash": "4626094672158960393",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/app.module.ts",
+          "hash": "8305171890024089983",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/platform-browser",
+            "npm:@angular/common",
+            "npm:@angular/flex-layout"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/app.routing.module.ts",
+          "hash": "6362685606144610082",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/components/badge/badge.component.html",
+          "hash": "10740996025142900634"
+        },
+        {
+          "file": "my-angular-app/src/app/components/badge/badge.component.scss",
+          "hash": "13354211393940193324"
+        },
+        {
+          "file": "my-angular-app/src/app/components/badge/badge.component.spec.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "my-angular-app/src/app/components/badge/badge.component.ts",
+          "hash": "6198725899311592801",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/components/shared.module.ts",
+          "hash": "10436952270200033649",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/platform-browser",
+            "npm:@angular/material",
+            "npm:@angular/common",
+            "npm:@angular/forms",
+            "npm:@angular/flex-layout"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/components/table/table.component.html",
+          "hash": "15533120121947173081"
+        },
+        {
+          "file": "my-angular-app/src/app/components/table/table.component.scss",
+          "hash": "11874218942587774091"
+        },
+        {
+          "file": "my-angular-app/src/app/components/table/table.component.spec.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "my-angular-app/src/app/components/table/table.component.ts",
+          "hash": "11260065488959365802",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/components/txs-table/txs-table.component.html",
+          "hash": "14520918215740952810"
+        },
+        {
+          "file": "my-angular-app/src/app/components/txs-table/txs-table.component.scss",
+          "hash": "18155130705284707188"
+        },
+        {
+          "file": "my-angular-app/src/app/components/txs-table/txs-table.component.spec.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "my-angular-app/src/app/components/txs-table/txs-table.component.ts",
+          "hash": "3747447203462758669",
+          "deps": [
+            "npm:@angular/core"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/models/account-transactions.ts",
+          "hash": "15757998572856583532"
+        },
+        {
+          "file": "my-angular-app/src/app/models/account.model.ts",
+          "hash": "11298109498441078805"
+        },
+        {
+          "file": "my-angular-app/src/app/models/balance-registry.ts",
+          "hash": "17247565973997730242"
+        },
+        {
+          "file": "my-angular-app/src/app/models/config.model.ts",
+          "hash": "9492940769465291625"
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/components/account-details.component.html",
+          "hash": "17680681081207681821"
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/components/account-details.component.scss",
+          "hash": "8206799959150636707"
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/components/account-details.component.spec.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/components/account-details.component.ts",
+          "hash": "11740147460317521556",
+          "deps": [
+            "npm:@angular/core",
+            "npm:rxjs",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/home.component.html",
+          "hash": "8533839593192434418"
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/home.component.scss",
+          "hash": "13576018858751563182"
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/home.component.spec.ts",
+          "hash": "9629319456691962521",
+          "deps": [
+            "npm:@angular/core",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/home.component.ts",
+          "hash": "6910355624549217798",
+          "deps": [
+            "npm:@angular/core",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/home.module.ts",
+          "hash": "1770176505813492442",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/material",
+            "npm:@angular/flex-layout",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/modules/home/home.routing.module.ts",
+          "hash": "15577495484662046885",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/router"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/account.service.spec.ts",
+          "hash": "14357305587523514117",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/account.service.ts",
+          "hash": "4914914094603569742",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/config.service.spec.ts",
+          "hash": "1094737022839888173",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@jest/globals",
+            "npm:@angular/common"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/config.service.ts",
+          "hash": "15274710043726801113",
+          "deps": [
+            "npm:@angular/core",
+            "npm:@angular/common",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/exchange-rate.service.ts",
+          "hash": "8399306729320740335",
+          "deps": [
+            "npm:@angular/core",
+            "npm:rxjs",
+            "npm:socket.io-client"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/ledger-store.service.ts",
+          "hash": "16784596574075406941",
+          "deps": [
+            "npm:@angular/core",
+            "npm:rxjs"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/app/services/utils.ts",
+          "hash": "18203151810980631272"
+        },
+        {
+          "file": "my-angular-app/src/assets/config.json",
+          "hash": "12820393721626525087"
+        },
+        {
+          "file": "my-angular-app/src/index.html",
+          "hash": "13878891151505038158"
+        },
+        {
+          "file": "my-angular-app/src/main.ts",
+          "hash": "2770509826931261137",
+          "deps": [
+            "npm:@angular/platform-browser-dynamic"
+          ]
+        },
+        {
+          "file": "my-angular-app/src/styles.scss",
+          "hash": "10913424435800252014"
+        },
+        {
+          "file": "my-angular-app/src/test-setup.ts",
+          "hash": "12935735732682149507",
+          "deps": [
+            "npm:jest-preset-angular"
+          ]
+        },
+        {
+          "file": "my-angular-app/tsconfig.app.json",
+          "hash": "11891794756511096853"
+        },
+        {
+          "file": "my-angular-app/tsconfig.editor.json",
+          "hash": "1055794200401717100"
+        },
+        {
+          "file": "my-angular-app/tsconfig.json",
+          "hash": "10325995688772826043"
+        },
+        {
+          "file": "my-angular-app/tsconfig.spec.json",
+          "hash": "2129196202529263968"
+        }
+      ],
+      "my-nest-app-e2e": [
+        {
+          "file": "my-nest-app-e2e/eslint.config.js",
+          "hash": "17012108287991280227"
+        },
+        {
+          "file": "my-nest-app-e2e/jest.config.ts",
+          "hash": "8056073337567124842"
+        },
+        {
+          "file": "my-nest-app-e2e/project.json",
+          "hash": "10089157735309162043"
+        },
+        {
+          "file": "my-nest-app-e2e/src/my-nest-app/my-nest-app.spec.ts",
+          "hash": "110394728024017389",
+          "deps": [
+            "npm:axios"
+          ]
+        },
+        {
+          "file": "my-nest-app-e2e/src/support/global-setup.ts",
+          "hash": "2568409276037275290"
+        },
+        {
+          "file": "my-nest-app-e2e/src/support/global-teardown.ts",
+          "hash": "5275447082211835490"
+        },
+        {
+          "file": "my-nest-app-e2e/src/support/test-setup.ts",
+          "hash": "10984585515912236441",
+          "deps": [
+            "npm:axios"
+          ]
+        },
+        {
+          "file": "my-nest-app-e2e/tsconfig.json",
+          "hash": "2346920493880922870"
+        },
+        {
+          "file": "my-nest-app-e2e/tsconfig.spec.json",
+          "hash": "14226830188665428950"
+        }
+      ]
+    }
+  }
+}

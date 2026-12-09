@@ -1,0 +1,46 @@
+.dev-telemetry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 12px;
+  font-family: monospace;
+
+  .metrics {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+
+    .warn {
+      color: #f87171;
+    }
+
+    .status {
+      color: #93c5fd;
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    button {
+      padding: 4px 8px;
+      font-size: 11px;
+      background: #334155;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background: #475569;
+      }
+    }
+  }
+}
