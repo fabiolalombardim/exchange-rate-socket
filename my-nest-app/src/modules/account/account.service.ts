@@ -1,21 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
-import { Account, AccountDocument } from './account.schema';
+import { Account } from './account.schema';
+import { FileLedgerRepository } from '../../storage/file-ledger.repository';
 
 @Injectable()
 export class AccountService {
-  constructor(
-    @InjectModel(Account.name) private accountModel: Model<AccountDocument>,
-  ) {}
+  constructor(private readonly ledger: FileLedgerRepository) {}
 
   // Find all accounts
   async findAll(): Promise<Account[]> {
-    return this.accountModel.find().exec();
+    return this.ledger.readAccounts();
   }
 
   // Find a specific account by ID
-  async findById(id: string): Promise<Account> {
-    return this.accountModel.findById(id).exec();
+  async findById(id: string): Promise<Account | null> {
+    return this.ledger.readAccount(id);
   }
 }

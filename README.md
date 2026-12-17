@@ -1,4 +1,28 @@
-# Monorepo
+# Offline Ledger Resilience Lab
+
+TypeScript with NestJS, Angular, and Socket.IO. The backend is offline-first: the authoritative ledger is an append-only JSONL file and the client durable inbox is stored in a second append-only log. No MongoDB, Atlas connection, internet, GPU, or Docker is required.
+
+The simulator and protocol core use injected deterministic randomness and virtual time. They contain no network or wall-clock dependencies, so they can be replayed and tested with Jest. NestJS and Socket.IO are runtime adapters around that core.
+
+## Run locally
+
+```sh
+npm install --offline
+npm run start:all
+```
+
+Runtime data is written to `.data/ledger.log` and `.data/client-inbox.log`. Set `LEDGER_DATA_DIR` to use another directory. The first backend start creates the seeded ledger; `POST /api/simulate/reset` restores it.
+
+## Verify the protocol
+
+```sh
+./node_modules/.bin/tsc -p my-nest-app/tsconfig.app.json --noEmit
+./node_modules/.bin/jest --config my-nest-app/jest.config.ts --runInBand
+```
+
+The protocol client handles per-account sequence ordering, deduplication, gap detection, snapshot recovery, and durable inbox records. The next layer is the deterministic virtual-time fault network and seeded replay runner.
+
+---
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 

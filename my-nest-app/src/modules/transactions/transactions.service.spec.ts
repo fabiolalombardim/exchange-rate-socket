@@ -1,12 +1,10 @@
 import { Test, TestingModule } from '@nestjs/testing';
-import { getModelToken } from '@nestjs/mongoose';
 import { TransactionService } from './transactions.service';
-import { Transaction } from './transactions.schema';
-import mongoose, { Model, ObjectId } from 'mongoose';
+import { FileLedgerRepository } from '../../storage/file-ledger.repository';
 
 describe('TransactionService', () => {
   let service: TransactionService;
-  let model: Model<Transaction>;
+  let ledger: FileLedgerRepository;
 
   const mockTransaction = {
     _id: 'mockId',
@@ -23,24 +21,18 @@ describe('TransactionService', () => {
     ],
   };
 
-  const mockTransactionModel = {
-    findOne: jest.fn().mockResolvedValue(mockTransaction),
-    find: jest.fn().mockResolvedValue([mockTransaction]),
-  };
-
   beforeEach(async () => {
+    ledger = {
+      readTransactions: jest.fn().mockResolvedValue([mockTransaction]),
+    } as unknown as FileLedgerRepository;
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         TransactionService,
-        {
-          provide: getModelToken(Transaction.name),
-          useValue: mockTransactionModel,
-        },
+        { provide: FileLedgerRepository, useValue: ledger },
       ],
     }).compile();
 
     service = module.get<TransactionService>(TransactionService);
-    model = module.get<Model<Transaction>>(getModelToken(Transaction.name));
   });
 
   it('should be defined', () => {
@@ -49,17 +41,15 @@ describe('TransactionService', () => {
 
   describe('findById', () => {
     it('should return null if no transaction is found', async () => {
-      model.findOne = jest.fn().mockResolvedValue(null);
-      const id: ObjectId = 'nonexistentId' as unknown as mongoose.Schema.Types.ObjectId;
-      await service.findById(id);
-      expect(model.findOne).toHaveBeenCalledWith({ account_id: id });
+      (ledger.readTransactions as jest.Mock).mockResolvedValue([]);
+      await expect(service.findById('nonexistentId')).resolves.toBeNull();
     });
   });
 
   describe('findAll', () => {
     it('should return all transactions', async () => {
-       await service.findAll();
-      expect(model.find).toHaveBeenCalled();
+      await service.findAll();
+      expect(ledger.readTransactions).toHaveBeenCalledWith();
     });
   });
 });

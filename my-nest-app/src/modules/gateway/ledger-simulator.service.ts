@@ -1,11 +1,8 @@
-import { Injectable, OnModuleInit } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model, Types } from 'mongoose';
-import { Account, AccountDocument } from '../account/account.schema';
-import {
-  Transaction,
-  TransactionDocument,
-} from '../transactions/transactions.schema';
+import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
+import { FileLedgerRepository } from '../../storage/file-ledger.repository';
+import { FixedClock, RandomSource, SeededRandom, VirtualClock } from '../../core/determinism';
+import { Account } from '../account/account.schema';
+import { Transaction } from '../transactions/transactions.schema';
 
 export interface SequencedBalanceUpdate {
   accountId: string;
@@ -19,6 +16,9 @@ export interface SequencedBalanceUpdate {
   newAvailableBalance: number;
 }
 
+export const LEDGER_RANDOM = 'LEDGER_RANDOM';
+export const VIRTUAL_CLOCK = 'VIRTUAL_CLOCK';
+
 interface AccountLedgerState {
   accountId: string;
   openingBalance: number;
@@ -28,295 +28,102 @@ interface AccountLedgerState {
 
 @Injectable()
 export class LedgerSimulatorService implements OnModuleInit {
-  private ledgers = new Map<string, AccountLedgerState>();
+  private readonly ledgers = new Map<string, AccountLedgerState>();
+  private readonly random: RandomSource;
+  private readonly clock: VirtualClock;
 
   constructor(
-    @InjectModel(Account.name) private accountModel: Model<AccountDocument>,
-    @InjectModel(Transaction.name) private trxModel: Model<TransactionDocument>
-  ) {}
+    private readonly ledger: FileLedgerRepository,
+    @Inject(LEDGER_RANDOM) random: RandomSource,
+    @Inject(VIRTUAL_CLOCK) clock: VirtualClock,
+  ) {
+    this.random = random;
+    this.clock = clock;
+  }
 
   async onModuleInit(): Promise<void> {
-    await this.syncFromDatabase();
+    await this.syncFromLedger();
+    if (this.ledgers.size === 0) await this.resetToSeed();
   }
 
-  async syncFromDatabase(): Promise<void> {
+  async syncFromLedger(): Promise<void> {
     this.ledgers.clear();
-    const accounts = await this.accountModel.find().lean().exec();
-    const allTrxs = await this.trxModel.find().lean().exec();
-
-    const txByAccount = new Map<string, number>();
-    for (const doc of allTrxs) {
-      txByAccount.set(String(doc.account_id), doc.txs?.length ?? 0);
-    }
-
-    for (const acc of accounts) {
-      const id = String(acc._id);
-      this.ledgers.set(id, {
-        accountId: id,
+    for (const account of await this.ledger.readAccounts()) {
+      this.ledgers.set(account._id, {
+        accountId: account._id,
         openingBalance: 0,
-        currentBalance: Number(acc.balance ?? 0),
-        seq: txByAccount.get(id) ?? 0,
+        currentBalance: Number(account.balance ?? 0),
+        seq: account.seq ?? 0,
       });
     }
   }
 
-  getAccountIds(): string[] {
-    return Array.from(this.ledgers.keys());
-  }
+  getAccountIds(): string[] { return Array.from(this.ledgers.keys()); }
 
-  async generateNextEvent(
-    accountId?: string
-  ): Promise<SequencedBalanceUpdate | null> {
-    if (this.ledgers.size === 0) {
-      await this.syncFromDatabase();
-    }
+  async generateNextEvent(accountId?: string): Promise<SequencedBalanceUpdate | null> {
+    if (this.ledgers.size === 0) await this.syncFromLedger();
     const ids = this.getAccountIds();
     if (ids.length === 0) return null;
-
     const targetId = accountId && this.ledgers.has(accountId) ? accountId : ids[0];
-    const state = this.ledgers.get(targetId)!;
-
-    state.seq += 1;
-    const isCredit = state.currentBalance < 0.5 || Math.random() >= 0.4;
-    const amount = Number((0.05 + Math.random() * 0.45).toFixed(2));
-    const credit = isCredit ? amount : 0;
-    const debit = isCredit ? 0 : Math.min(amount, state.currentBalance);
-    state.currentBalance = Number(
-      (state.currentBalance + credit - debit).toFixed(2)
-    );
-
-    const tx = {
-      confirmed_date: new Date().toISOString(),
-      order_id: `ORD-${Date.now()}-${state.seq}`,
-      tx_type: isCredit ? ('1' as const) : ('2' as const),
-      debit,
-      credit,
-      balance: state.currentBalance,
-    };
-
-    const objectId = new Types.ObjectId(targetId);
-    await Promise.all([
-      this.trxModel.updateOne(
-        { account_id: objectId },
-        { $push: { txs: tx } },
-        { upsert: true }
-      ),
-      this.accountModel.updateOne(
-        { _id: objectId },
-        {
-          $set: {
-            balance: state.currentBalance,
-            available_balance: state.currentBalance,
-            seq: state.seq,
-          },
-        }
-      ),
-    ]);
-
-    return {
-      accountId: targetId,
-      seq: state.seq,
-      order_id: tx.order_id,
-      tx_type: tx.tx_type,
-      debit: tx.debit,
-      credit: tx.credit,
-      confirmed_date: tx.confirmed_date,
-      openingBalance: state.openingBalance,
-      newAvailableBalance: state.currentBalance,
-    };
+    return this.generateEvent(this.ledgers.get(targetId)!);
   }
 
-  async generateBurst(
-    count: number,
-    accountId?: string
-  ): Promise<SequencedBalanceUpdate[]> {
-    if (this.ledgers.size === 0) {
-      await this.syncFromDatabase();
-    }
+  async generateBurst(count: number, accountId?: string): Promise<SequencedBalanceUpdate[]> {
+    if (this.ledgers.size === 0) await this.syncFromLedger();
     const ids = this.getAccountIds();
     if (ids.length === 0 || count <= 0) return [];
-
-    const targetId =
-      accountId && this.ledgers.has(accountId) ? accountId : ids[0];
+    const targetId = accountId && this.ledgers.has(accountId) ? accountId : ids[0];
     const state = this.ledgers.get(targetId)!;
-
     const events: SequencedBalanceUpdate[] = [];
-    const txs: Array<{
-      confirmed_date: string;
-      order_id: string;
-      tx_type: '1' | '2';
-      debit: number;
-      credit: number;
-      balance: number;
-    }> = [];
-
-    const nowBase = Date.now();
-    for (let i = 0; i < count; i++) {
-      state.seq += 1;
-      const isCredit = state.currentBalance < 0.5 || Math.random() >= 0.4;
-      const amount = Number((0.05 + Math.random() * 0.45).toFixed(2));
-      const credit = isCredit ? amount : 0;
-      const debit = isCredit ? 0 : Math.min(amount, state.currentBalance);
-      state.currentBalance = Number(
-        (state.currentBalance + credit - debit).toFixed(2)
-      );
-
-      const tx = {
-        confirmed_date: new Date(nowBase + i).toISOString(),
-        order_id: `ORD-${nowBase}-${state.seq}`,
-        tx_type: isCredit ? ('1' as const) : ('2' as const),
-        debit,
-        credit,
-        balance: state.currentBalance,
-      };
-      txs.push(tx);
-      events.push({
-        accountId: targetId,
-        seq: state.seq,
-        order_id: tx.order_id,
-        tx_type: tx.tx_type,
-        debit: tx.debit,
-        credit: tx.credit,
-        confirmed_date: tx.confirmed_date,
-        openingBalance: state.openingBalance,
-        newAvailableBalance: state.currentBalance,
-      });
-    }
-
-    const objectId = new Types.ObjectId(targetId);
-    await Promise.all([
-      this.trxModel.updateOne(
-        { account_id: objectId },
-        { $push: { txs: { $each: txs } } },
-        { upsert: true }
-      ),
-      this.accountModel.updateOne(
-        { _id: objectId },
-        {
-          $set: {
-            balance: state.currentBalance,
-            available_balance: state.currentBalance,
-            seq: state.seq,
-          },
-        }
-      ),
-    ]);
-
+    for (let index = 0; index < count; index += 1) events.push(await this.generateEvent(state, index));
     return events;
   }
 
   async resetToSeed(): Promise<void> {
-    const mainId = new Types.ObjectId('66f5b8abfb32e528cb811ce5');
-    const savingsId = new Types.ObjectId('66f5b8abfb32e528cb811ce6');
-    const tradingId = new Types.ObjectId('66f5b8abfb32e528cb811ce7');
+    const accounts: Account[] = [
+      { _id: '66f5b8abfb32e528cb811ce5', name: 'Main BTC Wallet', category: 'Crypto', tag: 'BTC', balance: 3.75, available_balance: 3.75, seq: 3 },
+      { _id: '66f5b8abfb32e528cb811ce6', name: 'Cold Storage', category: 'Savings', tag: 'BTC', balance: 5.5, available_balance: 5.5, seq: 2 },
+      { _id: '66f5b8abfb32e528cb811ce7', name: 'Trading Account', category: 'Trading', tag: 'BTC', balance: 1.8, available_balance: 1.8, seq: 2 },
+    ];
+    const transactions: Transaction[] = [
+      { account_id: accounts[0]._id, txs: [
+        { confirmed_date: '2026-12-01T10:00:00.000Z', order_id: 'ORD-1001', tx_type: '1', debit: 0, credit: 2.5, balance: 2.5 },
+        { confirmed_date: '2026-12-02T14:30:00.000Z', order_id: 'ORD-1002', tx_type: '1', debit: 0, credit: 2, balance: 4.5 },
+        { confirmed_date: '2026-12-03T09:15:00.000Z', order_id: 'ORD-1003', tx_type: '2', debit: 0.75, credit: 0, balance: 3.75 },
+      ] },
+      { account_id: accounts[1]._id, txs: [
+        { confirmed_date: '2026-12-01T08:00:00.000Z', order_id: 'ORD-2001', tx_type: '1', debit: 0, credit: 6, balance: 6 },
+        { confirmed_date: '2026-12-04T16:45:00.000Z', order_id: 'ORD-2002', tx_type: '2', debit: 0.5, credit: 0, balance: 5.5 },
+      ] },
+      { account_id: accounts[2]._id, txs: [
+        { confirmed_date: '2026-12-02T11:20:00.000Z', order_id: 'ORD-3001', tx_type: '1', debit: 0, credit: 3, balance: 3 },
+        { confirmed_date: '2026-12-05T13:10:00.000Z', order_id: 'ORD-3002', tx_type: '2', debit: 1.2, credit: 0, balance: 1.8 },
+      ] },
+    ];
+    await this.ledger.replaceWithSeed(accounts, transactions);
+    await this.syncFromLedger();
+  }
 
-    await this.accountModel.deleteMany({});
-    await this.trxModel.deleteMany({});
-
-    await this.accountModel.insertMany([
-      {
-        _id: mainId,
-        name: 'Main BTC Wallet',
-        category: 'Crypto',
-        tag: 'BTC',
-        balance: 3.75,
-        available_balance: 3.75,
-        seq: 3,
-      },
-      {
-        _id: savingsId,
-        name: 'Cold Storage',
-        category: 'Savings',
-        tag: 'BTC',
-        balance: 5.5,
-        available_balance: 5.5,
-        seq: 2,
-      },
-      {
-        _id: tradingId,
-        name: 'Trading Account',
-        category: 'Trading',
-        tag: 'BTC',
-        balance: 1.8,
-        available_balance: 1.8,
-        seq: 2,
-      },
-    ]);
-
-    await this.trxModel.insertMany([
-      {
-        account_id: mainId,
-        txs: [
-          {
-            confirmed_date: '2026-12-01T10:00:00.000Z',
-            order_id: 'ORD-1001',
-            tx_type: '1',
-            debit: 0,
-            credit: 2.5,
-            balance: 2.5,
-          },
-          {
-            confirmed_date: '2026-12-02T14:30:00.000Z',
-            order_id: 'ORD-1002',
-            tx_type: '1',
-            debit: 0,
-            credit: 2.0,
-            balance: 4.5,
-          },
-          {
-            confirmed_date: '2026-12-03T09:15:00.000Z',
-            order_id: 'ORD-1003',
-            tx_type: '2',
-            debit: 0.75,
-            credit: 0,
-            balance: 3.75,
-          },
-        ],
-      },
-      {
-        account_id: savingsId,
-        txs: [
-          {
-            confirmed_date: '2026-12-01T08:00:00.000Z',
-            order_id: 'ORD-2001',
-            tx_type: '1',
-            debit: 0,
-            credit: 6.0,
-            balance: 6.0,
-          },
-          {
-            confirmed_date: '2026-12-04T16:45:00.000Z',
-            order_id: 'ORD-2002',
-            tx_type: '2',
-            debit: 0.5,
-            credit: 0,
-            balance: 5.5,
-          },
-        ],
-      },
-      {
-        account_id: tradingId,
-        txs: [
-          {
-            confirmed_date: '2026-12-02T11:20:00.000Z',
-            order_id: 'ORD-3001',
-            tx_type: '1',
-            debit: 0,
-            credit: 3.0,
-            balance: 3.0,
-          },
-          {
-            confirmed_date: '2026-12-05T13:10:00.000Z',
-            order_id: 'ORD-3002',
-            tx_type: '2',
-            debit: 1.2,
-            credit: 0,
-            balance: 1.8,
-          },
-        ],
-      },
-    ]);
-
-    await this.syncFromDatabase();
+  private async generateEvent(state: AccountLedgerState, offset = 0): Promise<SequencedBalanceUpdate> {
+    state.seq += 1;
+    const isCredit = state.currentBalance < 0.5 || this.random.next() >= 0.4;
+    const amount = Number((0.05 + this.random.next() * 0.45).toFixed(2));
+    const credit = isCredit ? amount : 0;
+    const debit = isCredit ? 0 : Math.min(amount, state.currentBalance);
+    state.currentBalance = Number((state.currentBalance + credit - debit).toFixed(2));
+    const confirmedDate = new Date(this.clock.now() + offset).toISOString();
+    const event: SequencedBalanceUpdate = {
+      accountId: state.accountId,
+      seq: state.seq,
+      order_id: `ORD-${this.clock.now()}-${state.seq}`,
+      tx_type: isCredit ? '1' : '2',
+      debit,
+      credit,
+      confirmed_date: confirmedDate,
+      openingBalance: state.openingBalance,
+      newAvailableBalance: state.currentBalance,
+    };
+    await this.ledger.appendEvent({ ...event, balance: state.currentBalance });
+    return event;
   }
 }

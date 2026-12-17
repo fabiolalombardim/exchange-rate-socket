@@ -41,6 +41,11 @@ Thumbs.db
 .nx/cache
 .nx/workspace-data
 
-.angular
+.angular/
+.angular/cache/
+.data/
+
+# generated archives
+*.zip
 
 .env

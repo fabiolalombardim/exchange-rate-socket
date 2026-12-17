@@ -1,13 +1,9 @@
 import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
 import { TransactionService } from './transactions.service';
-import { Transaction, TransactionSchema } from './transactions.schema';
+import { FileLedgerRepository } from '../../storage/file-ledger.repository';
 
 @Module({
-  imports: [
-    MongooseModule.forFeature([{ name: Transaction.name, schema: TransactionSchema }]),
-  ],
-  providers: [TransactionService],
+  providers: [TransactionService, FileLedgerRepository],
   exports: [TransactionService],
 })
 export class TransactionModule {}

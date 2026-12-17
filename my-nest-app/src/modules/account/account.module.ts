@@ -1,13 +1,9 @@
 import { Module } from '@nestjs/common';
-import { MongooseModule } from '@nestjs/mongoose';
 import { AccountService } from './account.service';
-import { Account, AccountSchema } from './account.schema';
+import { FileLedgerRepository } from '../../storage/file-ledger.repository';
 
 @Module({
-  imports: [
-    MongooseModule.forFeature([{ name: Account.name, schema: AccountSchema }]),
-  ],
-  providers: [AccountService],
+  providers: [AccountService, FileLedgerRepository],
   exports: [AccountService],
 })
 export class AccountModule {}

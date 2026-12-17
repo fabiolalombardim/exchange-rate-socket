@@ -2,38 +2,25 @@ import { Module } from '@nestjs/common';
 
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { MongooseModule } from '@nestjs/mongoose';
 import { AccountModule } from '../modules/account/account.module';
-import { Account, AccountSchema } from '../modules/account/account.schema';
 import { SocketGateway } from '../modules/gateway/socket.gateway';
-import { LedgerSimulatorService } from '../modules/gateway/ledger-simulator.service';
+import { LEDGER_RANDOM, LedgerSimulatorService, VIRTUAL_CLOCK } from '../modules/gateway/ledger-simulator.service';
+import { FixedClock, SeededRandom } from '../core/determinism';
 import { SimulateController } from '../modules/gateway/simulate.controller';
-import {
-  Transaction,
-  TransactionSchema,
-} from '../modules/transactions/transactions.schema';
 import { TransactionsController } from '../modules/transactions/transactions.controller';
 import { TransactionModule } from '../modules/transactions/transactions.module';
+import { FileLedgerRepository } from '../storage/file-ledger.repository';
 
 @Module({
-  imports: [
-    MongooseModule.forRoot(
-      process.env.MONGO_URI ||
-        process.env.ATLAS_URI ||
-        'mongodb://localhost:27017/accounts',
-      {
-        dbName: 'accounts',
-      }
-    ),
-    MongooseModule.forFeature([
-      { name: 'transactions', schema: TransactionSchema },
-      { name: Transaction.name, schema: TransactionSchema },
-      { name: Account.name, schema: AccountSchema },
-    ]),
-    AccountModule,
-    TransactionModule,
-  ],
+  imports: [AccountModule, TransactionModule],
   controllers: [AppController, TransactionsController, SimulateController],
-  providers: [AppService, SocketGateway, LedgerSimulatorService],
+  providers: [
+    AppService,
+    SocketGateway,
+    LedgerSimulatorService,
+    { provide: FileLedgerRepository, useFactory: () => new FileLedgerRepository() },
+    { provide: LEDGER_RANDOM, useFactory: () => new SeededRandom(1) },
+    { provide: VIRTUAL_CLOCK, useFactory: () => new FixedClock(0) },
+  ],
 })
 export class AppModule {}

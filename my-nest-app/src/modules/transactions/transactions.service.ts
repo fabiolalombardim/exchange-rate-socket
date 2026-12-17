@@ -1,30 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import { InjectModel } from '@nestjs/mongoose';
-import { Model, ObjectId } from 'mongoose';
-import { Transaction, TransactionDocument } from './transactions.schema';
+import { Transaction } from './transactions.schema';
+import { FileLedgerRepository } from '../../storage/file-ledger.repository';
 
 @Injectable()
 export class TransactionService {
-  constructor(
-    @InjectModel(Transaction.name) private trxModel: Model<TransactionDocument>,
-  ) { }
+  constructor(private readonly ledger: FileLedgerRepository) {}
 
   // Find a specific account by ID
-  async findById(id: ObjectId): Promise<Transaction | null> {
-    try {
-      const result = await this.trxModel.findOne({ "account_id": id }).exec();
-      return result
-    } catch (error) {
-      console.log(error)
-    }
+  async findById(id: string): Promise<Transaction | null> {
+    const result = await this.ledger.readTransactions(id);
+    return result[0] ?? null;
   }
 
   async findAll(): Promise<Transaction[]> {
-    try {
-      const response = await this.trxModel.find().exec();
-      return response;
-    } catch (error) {
-      console.log(error)
-    }
+    return this.ledger.readTransactions();
   }
 }
