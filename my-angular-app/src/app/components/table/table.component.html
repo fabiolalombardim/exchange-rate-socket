@@ -1,7 +1,12 @@
 <div class="mat-elevation-z8 main-table">
+  <div class="table-toolbar">
+    <button type="button" (click)="sortByName()">Sort by name</button>
+  </div>
   <table
+    #accountTable
     mat-table
     [dataSource]="dataSourceTable"
+    [trackBy]="trackByAccount"
     class="mat-table mat-primary"
     matSort
   >

@@ -2,3 +2,13 @@
   font-size: small;
 }
 
+.table-toolbar {
+  padding: 8px;
+  text-align: right;
+
+  button {
+    padding: 4px 8px;
+    cursor: pointer;
+  }
+}
+
