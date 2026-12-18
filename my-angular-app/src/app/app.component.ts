@@ -1,6 +1,8 @@
 import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from './services/config.service';
+import { Subscription } from 'rxjs';
+import { TableDomCheck, TablePerformanceService } from './services/table-performance.service';
 
 @Component({
   selector: 'app-root',
@@ -10,12 +12,17 @@ import { ConfigService } from './services/config.service';
 export class AppComponent implements OnInit, OnDestroy {
   maxFrameMs = 0;
   lastFrameMs = 0;
+  tableRenderMs = 0;
+  maxTableRenderMs = 0;
+  tableDomCheck: TableDomCheck | null = null;
   longTaskCount = 0;
   lastFaultStatus = '';
 
   private rafId: number | null = null;
   private lastTimestamp = 0;
   private perfObserver: PerformanceObserver | null = null;
+  private tablePerformanceSubscription?: Subscription;
+  private tableDomSubscription?: Subscription;
   private onVisibilityChange = () => {
     if (document.hidden) {
       this.lastTimestamp = 0;
@@ -25,10 +32,18 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private readonly ngZone: NgZone,
     private readonly http: HttpClient,
-    private readonly configService: ConfigService
+    private readonly configService: ConfigService,
+    private readonly tablePerformance: TablePerformanceService
   ) {}
 
   ngOnInit(): void {
+    this.tablePerformanceSubscription = this.tablePerformance.duration$.subscribe((duration) => {
+      this.tableRenderMs = duration;
+      this.maxTableRenderMs = Math.max(this.maxTableRenderMs, duration);
+    });
+    this.tableDomSubscription = this.tablePerformance.domCheck$.subscribe((check) => {
+      this.tableDomCheck = check;
+    });
     document.addEventListener('visibilitychange', this.onVisibilityChange);
     this.startFrameMonitor();
     this.startLongTaskMonitor();
@@ -78,6 +93,8 @@ export class AppComponent implements OnInit, OnDestroy {
   resetMetrics(): void {
     this.maxFrameMs = 0;
     this.lastFrameMs = 0;
+    this.tableRenderMs = 0;
+    this.maxTableRenderMs = 0;
     this.longTaskCount = 0;
     this.lastFaultStatus = '';
   }
@@ -131,5 +148,7 @@ export class AppComponent implements OnInit, OnDestroy {
     document.removeEventListener('visibilitychange', this.onVisibilityChange);
     if (this.rafId !== null) cancelAnimationFrame(this.rafId);
     if (this.perfObserver) this.perfObserver.disconnect();
+    this.tablePerformanceSubscription?.unsubscribe();
+    this.tableDomSubscription?.unsubscribe();
   }
 }
