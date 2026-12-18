@@ -6,6 +6,7 @@
     #accountTable
     mat-table
     [dataSource]="dataSourceTable"
+    [trackBy]="trackByAccount"
     class="mat-table mat-primary"
     matSort
   >
@@ -53,7 +54,7 @@
 
     <!-- Header and Row Declarations -->
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns; trackBy: trackByAccount" (click)="goToDetails(row)" [id]="row._id"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns" (click)="goToDetails(row)" [id]="row._id"></tr>
   </table>
 
   <!-- Paginator -->

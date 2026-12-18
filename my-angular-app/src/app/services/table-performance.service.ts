@@ -15,11 +15,6 @@ export class TablePerformanceService {
   readonly duration$ = this.durationSubject.asObservable();
   readonly domCheck$ = this.domCheckSubject.asObservable();
 
-  report(duration: number): void {
-    this.durationSubject.next(duration);
-  }
-
-  reportDomCheck(check: TableDomCheck): void {
-    this.domCheckSubject.next(check);
-  }
+  report(duration: number): void { this.durationSubject.next(duration); }
+  reportDomCheck(check: TableDomCheck): void { this.domCheckSubject.next(check); }
 }
