@@ -1,10 +1,11 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { Transaction } from '../../models/account-transactions';
 
 @Component({
   selector: 'app-transaction-table',
   templateUrl: './txs-table.component.html',
-  styleUrl: './txs-table.component.scss'
+  styleUrl: './txs-table.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 
 export class TransactionTableComponent implements OnChanges  {
@@ -23,6 +24,10 @@ export class TransactionTableComponent implements OnChanges  {
 
   ngOnChanges(changes: SimpleChanges): void {
       this.transactions = changes['transactions'].currentValue;
+  }
+
+  trackByTransaction(_: number, transaction: Transaction): string {
+    return transaction.order_id;
   }
 
 }
