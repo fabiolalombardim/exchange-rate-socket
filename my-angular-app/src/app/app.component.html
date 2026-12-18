@@ -3,6 +3,18 @@
     <span [class.warn]="maxFrameMs > 16.7">
       Max Frame: <strong>{{ maxFrameMs }} ms</strong>
     </span>
+    <span [class.warn]="maxTableRenderMs > 2" title="Time from table update until Angular finishes rendering">
+      Table render: <strong>{{ tableRenderMs }} ms</strong>
+    </span>
+    <span [class.warn]="maxTableRenderMs > 2">
+      Highest table render: <strong>{{ maxTableRenderMs }} ms</strong>
+    </span>
+    <span class="dom-check" *ngIf="tableDomCheck as check">
+      DOM row: <strong>{{ check.rowId }}</strong>
+      | connected: <strong [class.ok]="check.connected" [class.bad]="!check.connected">{{ check.connected }}</strong>
+      | id unchanged: <strong [class.ok]="check.idUnchanged" [class.bad]="!check.idUnchanged">{{ check.idUnchanged }}</strong>
+      | same node: <strong [class.ok]="check.sameNode" [class.bad]="!check.sameNode">{{ check.sameNode }}</strong>
+    </span>
     <span [class.warn]="longTaskCount > 0">
       Long Tasks (&gt;50ms): <strong>{{ longTaskCount }}</strong>
     </span>
