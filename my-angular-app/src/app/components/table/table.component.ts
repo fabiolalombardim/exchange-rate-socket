@@ -1,4 +1,12 @@
-import { Component, Input, OnChanges, ViewChild, AfterViewInit } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  ViewChild,
+  AfterViewInit,
+  ChangeDetectionStrategy,
+  SimpleChanges
+} from '@angular/core';
 import { Account } from '../../models/account.model';
 import { MatTableDataSource } from '@angular/material/table';
 import { MatSort } from '@angular/material/sort';
@@ -9,29 +17,26 @@ import { NavigationExtras, Router } from '@angular/router';
   selector: 'app-table',
   templateUrl: './table.component.html',
   styleUrl: './table.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TableComponent implements OnChanges, AfterViewInit {
 
   @Input() displayedColumns: string[] = []
-  @Input() dataSource!: Account[];
+  @Input() dataSource: Account[] = [];
   @Input() exchangeRate!: number;
 
   @ViewChild(MatSort) sort!: MatSort;
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  dataSourceTable!: MatTableDataSource<Account>;
+  readonly dataSourceTable = new MatTableDataSource<Account>([]);
 
   constructor(private readonly router: Router) {
 
   }
 
-  ngOnChanges() {
-    this.dataSourceTable = new MatTableDataSource(this.dataSource); // Initialize dataSourceTable with new data
-    if (this.sort) {
-      this.dataSourceTable.sort = this.sort; // Assign the sort instance if it's available
-    }
-    if (this.paginator) {
-      this.dataSourceTable.paginator = this.paginator; // Assign the paginator instance if it's available
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['dataSource'] && this.dataSource) {
+      this.dataSourceTable.data = this.dataSource;
     }
   }
 
@@ -39,6 +44,8 @@ export class TableComponent implements OnChanges, AfterViewInit {
     this.dataSourceTable.sort = this.sort; // Assign MatSort to the data source
     this.dataSourceTable.paginator = this.paginator; // Assign MatPaginator to the data source
   }
+
+  trackByAccountId = (_index: number, item: Account): string => item._id
 
   public goToDetails = (account: Account) => {
     const navigationExtras: NavigationExtras = {

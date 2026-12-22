@@ -4,6 +4,7 @@
     [dataSource]="dataSourceTable"
     class="mat-table mat-primary"
     matSort
+    [trackBy]="trackByAccountId"
   >
     <!-- Account Name Column -->
     <ng-container matColumnDef="name">
