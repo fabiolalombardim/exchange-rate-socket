@@ -1,20 +1,18 @@
-import { Component, NgZone, OnDestroy, OnInit } from '@angular/core';
+import { Component, NgZone, OnDestroy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { ConfigService } from './services/config.service';
 import { Subscription } from 'rxjs';
-import { TableDomCheck, TablePerformanceService } from './services/table-performance.service';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
-export class AppComponent implements OnInit, OnDestroy {
+export class AppComponent implements OnDestroy {
   maxFrameMs = 0;
   lastFrameMs = 0;
   tableRenderMs = 0;
   maxTableRenderMs = 0;
-  tableDomCheck: TableDomCheck | null = null;
   longTaskCount = 0;
   lastFaultStatus = '';
 
@@ -32,22 +30,9 @@ export class AppComponent implements OnInit, OnDestroy {
   constructor(
     private readonly ngZone: NgZone,
     private readonly http: HttpClient,
-    private readonly configService: ConfigService,
-    private readonly tablePerformance: TablePerformanceService
+    private readonly configService: ConfigService
   ) {}
 
-  ngOnInit(): void {
-    this.tablePerformanceSubscription = this.tablePerformance.duration$.subscribe((duration) => {
-      this.tableRenderMs = duration;
-      this.maxTableRenderMs = Math.max(this.maxTableRenderMs, duration);
-    });
-    this.tableDomSubscription = this.tablePerformance.domCheck$.subscribe((check) => {
-      this.tableDomCheck = check;
-    });
-    document.addEventListener('visibilitychange', this.onVisibilityChange);
-    this.startFrameMonitor();
-    this.startLongTaskMonitor();
-  }
 
   private startFrameMonitor(): void {
     this.ngZone.runOutsideAngular(() => {
